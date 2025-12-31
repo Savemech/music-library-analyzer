@@ -1,0 +1,36 @@
+[package]
+name = "music-library-analyzer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Parallel processing
+rayon = "1.10"
+# Progress bar
+indicatif = { version = "0.17", features = ["rayon"] }
+# Audio metadata parsing
+symphonia = { version = "0.5", features = ["all"] }
+# CLI argument parsing
+clap = { version = "4", features = ["derive"] }
+# File walking
+walkdir = "2"
+# Error handling
+anyhow = "1"
+# Serialization for reports
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Human-readable sizes
+humansize = "2"
+# Terminal colors
+colored = "2"
+# Number formatting
+num-format = "0.4"
+# Dashmap for concurrent hashmap
+dashmap = "6"
+# Date/time
+chrono = "0.4"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3

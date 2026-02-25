@@ -1,1 +1,5 @@
 /target
+
+# Generated reports
+music_report_*.html
+music_report_*.json
